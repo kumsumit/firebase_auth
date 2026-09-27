@@ -107,7 +107,7 @@ dependencies {
         ),
     )
     implementation("com.google.firebase:firebase-auth")
-    implementation("androidx.annotation:annotation:1.10.0")
+    implementation("androidx.annotation:annotation:1.11.0")
 }
 
 apply(from = "user-agent.gradle.kts")

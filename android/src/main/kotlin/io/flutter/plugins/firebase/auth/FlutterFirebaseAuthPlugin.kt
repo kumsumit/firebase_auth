@@ -543,10 +543,9 @@ class FlutterFirebaseAuthPlugin :
       val app = FirebaseApp.getInstance(pigeonApp.appName)
       val auth = FirebaseAuth.getInstance(app)
       pigeonApp.tenantId?.let { auth.setTenantId(it) }
-      val customDomain = FlutterFirebasePlugin.customAuthDomain[pigeonApp.appName]
-      if (customDomain != null) {
-        auth.setCustomAuthDomain(customDomain)
-      }
+      // This application uses a Firebase Core fork that predates the global
+      // customAuthDomain registry. The Pigeon-provided per-app value below is
+      // available in this Firebase Auth version and remains fully supported.
       pigeonApp.customAuthDomain?.let { auth.setCustomAuthDomain(it) }
       return auth
     }
